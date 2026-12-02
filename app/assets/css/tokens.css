@@ -1,0 +1,104 @@
+/*
+ * Copper Finch / Akadi Design System Tokens
+ * Single source of truth for colors, typography, spacing, radii, shadows, and z-index.
+ * Mirror spec: copper-finch-specs/Design/UI/UX/design-system.md
+ */
+:root {
+  /* Brand & Surfaces */
+  --cf-color-bg: #faf8f5;
+  --cf-color-surface: #ffffff;
+  --cf-color-surface-subtle: #f2eee8;
+  --cf-color-surface-hover: #eae4db;
+  --cf-color-text: #182026;
+  --cf-color-text-muted: #4b5563;
+  --cf-color-text-inverse: #ffffff;
+
+  /* Brand Accents */
+  --cf-color-accent: #a84a24;
+  --cf-color-accent-hover: #8c3b1b;
+  --cf-color-accent-soft: #f9ebe4;
+  --cf-color-accent-ink: #7c3215;
+  --cf-color-secondary: #1b5e5a;
+  --cf-color-secondary-hover: #144946;
+  --cf-color-secondary-soft: #e6f2f1;
+
+  /* Borders & Focus */
+  --cf-color-border: #dfd8ce;
+  --cf-color-border-strong: #c5bcb0;
+  --cf-color-focus: #a84a24;
+  --cf-shadow-focus: 0 0 0 3px rgba(168, 74, 36, 0.3);
+
+  /* Semantic Status */
+  --cf-color-success: #166534;
+  --cf-color-success-soft: #ecfdf5;
+  --cf-color-success-border: #bbf7d0;
+  --cf-color-warning: #92400e;
+  --cf-color-warning-soft: #fffbeb;
+  --cf-color-warning-border: #fde68a;
+  --cf-color-danger: #991b1b;
+  --cf-color-danger-hover: #7f1d1d;
+  --cf-color-danger-soft: #fef2f2;
+  --cf-color-danger-border: #fecaca;
+  --cf-color-info: #1e40af;
+  --cf-color-info-soft: #eff6ff;
+  --cf-color-info-border: #bfdbfe;
+
+  /* Overlay */
+  --cf-color-backdrop: rgba(24, 32, 38, 0.55);
+
+  /* Typography */
+  --cf-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --cf-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --cf-text-xs: 0.75rem;
+  --cf-text-sm: 0.875rem;
+  --cf-text-base: 1rem;
+  --cf-text-lg: 1.125rem;
+  --cf-text-xl: 1.25rem;
+  --cf-text-2xl: 1.5rem;
+  --cf-text-3xl: 2rem;
+  --cf-text-4xl: 2.5rem;
+
+  --cf-leading-tight: 1.2;
+  --cf-leading-snug: 1.35;
+  --cf-leading-normal: 1.5;
+  --cf-leading-relaxed: 1.65;
+
+  --cf-weight-regular: 400;
+  --cf-weight-medium: 500;
+  --cf-weight-semibold: 600;
+  --cf-weight-bold: 700;
+
+  /* Spacing (4px base unit) */
+  --cf-space-1: 0.25rem;
+  --cf-space-2: 0.5rem;
+  --cf-space-3: 0.75rem;
+  --cf-space-4: 1rem;
+  --cf-space-5: 1.25rem;
+  --cf-space-6: 1.5rem;
+  --cf-space-8: 2rem;
+  --cf-space-10: 2.5rem;
+  --cf-space-12: 3rem;
+  --cf-space-16: 4rem;
+
+  /* Layout & Layering */
+  --cf-container-max: 72rem;
+  --cf-prose-max: 50rem;
+  --cf-z-header: 20;
+  --cf-z-banner: 30;
+  --cf-z-modal: 50;
+
+  /* Radii & Elevation */
+  --cf-radius-sm: 0.375rem;
+  --cf-radius-md: 0.625rem;
+  --cf-radius-lg: 0.875rem;
+  --cf-radius-pill: 9999px;
+  --cf-shadow-sm: 0 1px 2px rgba(24, 32, 38, 0.06);
+  --cf-shadow-md: 0 6px 18px rgba(24, 32, 38, 0.1);
+  --cf-shadow-lg: 0 16px 40px rgba(24, 32, 38, 0.18);
+
+  /* Transitions */
+  --cf-transition-fast: 150ms ease;
+}

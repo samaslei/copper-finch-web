@@ -1,0 +1,150 @@
+/*
+ * Copper Finch / Akadi Base Styles
+ * Built strictly from CSS custom properties defined in ./tokens.css.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--cf-font-sans);
+  font-size: 16px;
+  line-height: var(--cf-leading-relaxed);
+  color: var(--cf-color-text);
+  background-color: var(--cf-color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--cf-color-bg);
+  color: var(--cf-color-text);
+}
+
+a {
+  color: var(--cf-color-secondary);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--cf-color-secondary-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cf-color-focus);
+  outline-offset: 2px;
+  box-shadow: var(--cf-shadow-focus);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--cf-space-3);
+  color: var(--cf-color-text);
+  font-weight: var(--cf-weight-bold);
+  line-height: var(--cf-leading-tight);
+}
+
+h1 {
+  font-size: var(--cf-text-3xl);
+}
+
+h2 {
+  font-size: var(--cf-text-2xl);
+  line-height: var(--cf-leading-snug);
+}
+
+h3 {
+  font-size: var(--cf-text-xl);
+  line-height: var(--cf-leading-snug);
+}
+
+p {
+  margin: 0 0 var(--cf-space-4);
+}
+
+ul,
+ol {
+  margin: 0 0 var(--cf-space-4);
+  padding-left: var(--cf-space-6);
+}
+
+li + li {
+  margin-top: var(--cf-space-2);
+}
+
+code {
+  font-family: var(--cf-font-mono);
+  font-size: 0.9em;
+  background-color: var(--cf-color-surface-subtle);
+  color: var(--cf-color-text);
+  padding: 0.1em 0.35em;
+  border-radius: var(--cf-radius-sm);
+  border: 1px solid var(--cf-color-border);
+}
+
+.cf-container {
+  width: 100%;
+  max-width: var(--cf-container-max);
+  margin-inline: auto;
+  padding-inline: var(--cf-space-4);
+}
+
+.cf-prose {
+  max-width: var(--cf-prose-max);
+}
+
+.cf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cf-color-border);
+  border-radius: var(--cf-radius-md);
+  background-color: var(--cf-color-surface);
+  margin-bottom: var(--cf-space-6);
+}
+
+.cf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cf-text-sm);
+  text-align: left;
+}
+
+.cf-table th,
+.cf-table td {
+  padding: var(--cf-space-3) var(--cf-space-4);
+  border-bottom: 1px solid var(--cf-color-border);
+  vertical-align: top;
+}
+
+.cf-table thead th {
+  background-color: var(--cf-color-surface-subtle);
+  font-weight: var(--cf-weight-semibold);
+  color: var(--cf-color-text);
+}
+
+.cf-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (min-width: 640px) {
+  .cf-container {
+    padding-inline: var(--cf-space-6);
+  }
+}
