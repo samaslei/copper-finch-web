@@ -18,6 +18,10 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
+    // Server-only: never move these into `public`.
+    copperFinchApiBase: process.env.COPPER_FINCH_API_BASE || '',
+    copperFinchWebProxyKey: process.env.COPPER_FINCH_WEB_PROXY_KEY || '',
+    copperFinchApiProxyKey: process.env.COPPER_FINCH_API_PROXY_KEY || '',
     public: {
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'Akadi: Student Hub',
       appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://akadi.example',
