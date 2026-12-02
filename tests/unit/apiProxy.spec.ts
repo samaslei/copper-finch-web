@@ -47,7 +47,7 @@ describe('API proxy', () => {
     const fetchImpl = upstream(API_KEY)
     const result = await proxyApiRequest(request({ method: 'DELETE' }), config, fetchImpl)
     expect(result).toEqual({ kind: 'redirect', location: '/' })
-    expect(await proxyApiRequest(request({ path: '/api/admin/sync/terms' }), config, fetchImpl)).toEqual({
+    expect(await proxyApiRequest(request({ path: '/api/admin/config' }), config, fetchImpl)).toEqual({
       kind: 'redirect',
       location: '/',
     })
@@ -56,8 +56,19 @@ describe('API proxy', () => {
 
   it('allows only listed method and path pairs', () => {
     expect(isAllowed('GET', '/api/terms')).toBe(true)
-    expect(isAllowed('POST', '/api/terms/batch')).toBe(true)
-    expect(isAllowed('PUT', '/api/terms/batch')).toBe(false)
+    expect(isAllowed('POST', '/api/sync/terms')).toBe(true)
+    expect(isAllowed('GET', '/api/sync/counts')).toBe(true)
+    expect(isAllowed('GET', '/api/admin/sync/terms')).toBe(true)
+    expect(isAllowed('GET', '/api/gwa')).toBe(true)
+    expect(isAllowed('POST', '/api/feedback')).toBe(true)
+    const id = '0f8fad5b-d9cb-469f-a165-70867728950e'
+    expect(isAllowed('GET', `/api/terms/${id}/summary`)).toBe(true)
+    expect(isAllowed('GET', `/api/terms/${id}`)).toBe(true)
+    expect(isAllowed('POST', `/api/work_items/${id}/complete`)).toBe(true)
+    expect(isAllowed('POST', `/api/terms/${id}/summary`)).toBe(false)
+    expect(isAllowed('GET', '/api/terms/not-a-uuid/summary')).toBe(false)
+    expect(isAllowed('POST', '/api/terms/batch')).toBe(false)
+    expect(isAllowed('PUT', '/api/sync/terms')).toBe(false)
     expect(isAllowed('GET', '/api/../secret')).toBe(false)
   })
 

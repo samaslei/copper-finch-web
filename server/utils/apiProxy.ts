@@ -6,12 +6,27 @@ export const UNAVAILABLE_MESSAGE = 'Back-end unavailable.'
 const UPSTREAM_TIMEOUT_MS = 9000
 
 const RESOURCE = '[a-z_]+'
+const UUID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
 
 /** Path and method pairs the browser may reach. Anything else redirects to `/`. */
 export const ALLOWED_ROUTES: ReadonlyArray<{ method: string; pattern: RegExp }> = [
   { method: 'GET', pattern: /^\/api\/session$/ },
+  // Sync (scoped pull, push, counts) and admin-only full sync
+  { method: 'GET', pattern: /^\/api\/sync\/counts$/ },
+  { method: 'GET', pattern: new RegExp(`^/api/sync/${RESOURCE}$`) },
+  { method: 'POST', pattern: new RegExp(`^/api/sync/${RESOURCE}$`) },
+  { method: 'GET', pattern: new RegExp(`^/api/admin/sync/${RESOURCE}$`) },
+  // Feature endpoints
+  { method: 'GET', pattern: new RegExp(`^/api/terms/${UUID}/summary$`) },
+  { method: 'POST', pattern: new RegExp(`^/api/terms/${UUID}/set-current$`) },
+  { method: 'GET', pattern: /^\/api\/gwa$/ },
+  { method: 'GET', pattern: new RegExp(`^/api/subjects/${UUID}/target$`) },
+  { method: 'POST', pattern: new RegExp(`^/api/subject_grades/${UUID}/resolve-inc$`) },
+  { method: 'POST', pattern: new RegExp(`^/api/work_items/${UUID}/complete$`) },
+  { method: 'POST', pattern: /^\/api\/feedback$/ },
+  // Generated read routes
   { method: 'GET', pattern: new RegExp(`^/api/${RESOURCE}$`) },
-  { method: 'POST', pattern: new RegExp(`^/api/${RESOURCE}/batch$`) },
+  { method: 'GET', pattern: new RegExp(`^/api/${RESOURCE}/${UUID}$`) },
 ]
 
 /** Request headers never forwarded: Origin, hop-by-hop, key headers, and site cookies. */
