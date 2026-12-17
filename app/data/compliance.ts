@@ -2,6 +2,7 @@ import {
   COOKIE_CONSENT_STORAGE_KEY,
   COOKIE_CONSENT_VERSION,
 } from '~/utils/cookieConsent'
+import { THEME_PREFERENCE_STORAGE_KEY } from '~/utils/themePreference'
 
 export interface BrowserStorageItem {
   key: string
@@ -62,6 +63,15 @@ export const BROWSER_STORAGE_INVENTORY: BrowserStorageItem[] = [
     purpose:
       'Stores your cookie notice dismissal and category preferences (necessary, preferences, analytics, decision, policy version, and timestamp) locally until the backend cookie_consent table is available.',
     retention: 'Persists in your browser until you clear site data.',
+  },
+  {
+    key: THEME_PREFERENCE_STORAGE_KEY,
+    mechanism: 'localStorage',
+    category: 'Preferences',
+    status: 'Active now',
+    purpose:
+      'Stores your selected light or dark theme only when you allow Preferences storage. The saved choice is removed when you opt out.',
+    retention: 'Persists in your browser until you opt out or clear site data.',
   },
   {
     key: 'Guest academic workspace (IndexedDB / local store)',
@@ -203,7 +213,7 @@ export const COOKIE_CATEGORIES: CookieCategoryInfo[] = [
     locked: false,
     statusLabel: 'Optional',
     description:
-      'Reserved for remembering optional non-essential UI settings on your device (no preference keys beyond consent are active today).',
+      `Allows the landing page to remember your light or dark theme in ${THEME_PREFERENCE_STORAGE_KEY}. The choice is stored only while this category is allowed.`,
   },
   {
     id: 'analytics',

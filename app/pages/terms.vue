@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { getComplianceIdentity } from '~/data/compliance'
+import { THEME_PREFERENCE_STORAGE_KEY } from '~/utils/themePreference'
 
 definePageMeta({
   layout: 'compliance',
@@ -54,6 +55,11 @@ useHead({
         <strong>Account sync:</strong> When authentication and sync are enabled, creating an
         account allows supported academic records to be backed up and synchronized across
         devices via <code>copper-finch-api</code> and Supabase.
+      </li>
+      <li>
+        <strong>Theme preference:</strong> If you allow Preferences storage, your selected
+        light or dark theme is saved in browser storage under
+        <code>{{ THEME_PREFERENCE_STORAGE_KEY }}</code>. Opting out removes the saved choice.
       </li>
       <li>
         <strong>No institutional roles:</strong> The MVP supports individual students only;

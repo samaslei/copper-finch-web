@@ -6,6 +6,7 @@ import {
   getComplianceIdentity,
 } from '~/data/compliance'
 import { COOKIE_CONSENT_STORAGE_KEY } from '~/utils/cookieConsent'
+import { THEME_PREFERENCE_STORAGE_KEY } from '~/utils/themePreference'
 
 definePageMeta({
   layout: 'compliance',
@@ -51,9 +52,11 @@ useHead({
     <h2>1. Browser Storage Inventory</h2>
     <p>
       <code>copper-finch-web</code> currently sets <strong>zero HTTP cookies</strong>.
-      Browser preferences are stored only in <code>localStorage</code> under
-      <code>{{ COOKIE_CONSENT_STORAGE_KEY }}</code>, while guest academic storage and
-      session tokens are planned in specifications.
+      Consent is stored in <code>localStorage</code> under
+      <code>{{ COOKIE_CONSENT_STORAGE_KEY }}</code>. Your light or dark theme is stored under
+      <code>{{ THEME_PREFERENCE_STORAGE_KEY }}</code> only when you allow Preferences
+      storage; opting out removes that saved choice. Guest academic storage and session
+      tokens are planned in specifications.
     </p>
 
     <div class="cf-table-wrap">

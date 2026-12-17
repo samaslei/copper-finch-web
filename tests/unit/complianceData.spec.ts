@@ -7,6 +7,7 @@ import {
   buildDeletionMailtoHref,
 } from '../../app/data/compliance'
 import { COOKIE_CONSENT_STORAGE_KEY } from '../../app/utils/cookieConsent'
+import { THEME_PREFERENCE_STORAGE_KEY } from '../../app/utils/themePreference'
 
 describe('compliance inventory & deletion mailto helper', () => {
   it('lists all four compliance routes', () => {
@@ -18,9 +19,13 @@ describe('compliance inventory & deletion mailto helper', () => {
     ])
   })
 
-  it('tracks the active localStorage cookie consent key and planned local stores', () => {
+  it('tracks active localStorage preferences and planned local stores', () => {
     const keys = BROWSER_STORAGE_INVENTORY.map((item) => item.key)
     expect(keys).toContain(COOKIE_CONSENT_STORAGE_KEY)
+    expect(keys).toContain(THEME_PREFERENCE_STORAGE_KEY)
+    expect(
+      BROWSER_STORAGE_INVENTORY.find((item) => item.key === THEME_PREFERENCE_STORAGE_KEY),
+    ).toMatchObject({ category: 'Preferences', status: 'Active now' })
     expect(BROWSER_STORAGE_INVENTORY.some((item) => item.status === 'Active now')).toBe(
       true,
     )

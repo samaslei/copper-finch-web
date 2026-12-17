@@ -4,6 +4,7 @@ import {
   getComplianceIdentity,
 } from '~/data/compliance'
 import { COOKIE_CONSENT_STORAGE_KEY } from '~/utils/cookieConsent'
+import { THEME_PREFERENCE_STORAGE_KEY } from '~/utils/themePreference'
 
 definePageMeta({
   layout: 'compliance',
@@ -85,8 +86,10 @@ useHead({
 
     <h2>2. Deleting Browser-Stored Data</h2>
     <p>
-      Currently, <code>copper-finch-web</code> stores only your cookie preference in
-      <code>localStorage</code> under <code>{{ COOKIE_CONSENT_STORAGE_KEY }}</code>. Once
+      <code>copper-finch-web</code> stores your cookie preference in
+      <code>localStorage</code> under <code>{{ COOKIE_CONSENT_STORAGE_KEY }}</code>. If you
+      allow Preferences storage, your theme choice is also saved under
+      <code>{{ THEME_PREFERENCE_STORAGE_KEY }}</code>; opting out removes that choice. Once
       guest academic workspace storage (IndexedDB) is enabled, your local terms, subjects,
       grades, and study sessions will remain solely on your device until you clear site data
       in your browser settings.
