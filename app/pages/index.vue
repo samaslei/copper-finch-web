@@ -96,7 +96,7 @@ onBeforeUnmount(() => observer?.disconnect())
 <template>
 <div id="top" ref="root" class="ak" :data-theme="theme">
 <div class="w">
-<nav><em class="logo-ph">Akadi</em><div><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><button class="tg" id="tg" @click="toggleTheme" type="button" aria-label="Switch between light and dark mode" title="Switch light/dark"><svg v-if="isDark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="btn" href="#features">Explore features</a></div></nav>
+<nav><span class="logo"><img class="lg-light" src="/img/logo-light.png" alt="Akadi" width="720" height="282"><img class="lg-dark" src="/img/logo-dark.png" alt="" width="720" height="282" aria-hidden="true"></span><div><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><button class="tg" id="tg" @click="toggleTheme" type="button" aria-label="Switch between light and dark mode" title="Switch light/dark"><svg v-if="isDark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg v-else width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="btn" href="#features">Explore features</a></div></nav>
 
 <section class="hero">
 <div>
@@ -210,7 +210,7 @@ onBeforeUnmount(() => observer?.disconnect())
 <footer class="ft">
     <div class="ft-top">
       <div class="ft-brand">
-        <a class="brand brand-sm" href="#top"><em class="logo-ph">Akadi</em></a>
+        <a class="brand brand-sm" href="#top"><span class="logo"><img class="lg-light" src="/img/logo-light.png" alt="Akadi" width="720" height="282"><img class="lg-dark" src="/img/logo-dark.png" alt="" width="720" height="282" aria-hidden="true"></span></a>
         <p>Plan your grades. Know your GWA.</p>
         <small>A planning tool, not an official grade source.</small>
       </div>
@@ -612,8 +612,6 @@ details[open] p{animation:up .4s both}
 @media(max-width:700px){.showbg{min-height:390px;padding:28px 10px 0;border-radius:30px}.shows{gap:8px}.show-phone{flex-basis:31%;height:300px;padding:6px;border-radius:24px 24px 0 0}.show-phone-left,.show-phone-right{height:265px}.show-phone-center{height:325px}.device-screen{border-radius:18px 18px 0 0}.phone-speaker{width:38px;height:7px}.show-float{font-size:9px;padding:8px 10px}.sf-one{top:26px;left:3%}.sf-two{top:65px;right:3%}.sf-three{top:15px;left:50%}}
 @media(max-width:420px){.show-phone{flex-basis:32%;height:250px}.show-phone-left,.show-phone-right{height:220px}.show-phone-center{height:275px}.showbg{min-height:330px}.screen-placeholder{padding:8px}.screen-placeholder b{font-size:12px}.screen-placeholder small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.streak-card .wk i,.show-phone,.show-float,.showbg:before{animation:none!important}}
-.logo-ph{display:inline-grid;place-items:center;width:120px;height:40px;border:2px dashed var(--rust);border-radius:10px;color:var(--rust);font:700 12px/1 Figtree,sans-serif;letter-spacing:.2em}
-
 /* v7: streak flame above bars, theme-aware text, screenshots sit lower */
 .streak-flame{display:flex;justify-content:center;margin-bottom:6px}
 .streak-flame .fire{position:relative;margin:0;height:52px;align-items:center;justify-content:center}
@@ -686,4 +684,13 @@ details[open] p{animation:up .4s both}
 .ak.theming .tg svg{animation:tg-spin .6s cubic-bezier(.2,.8,.2,1)!important}
 @keyframes tg-spin{from{transform:rotate(-120deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
 }
+/* logo: cream wordmark in dark mode, rust wordmark in light mode */
+.logo{display:inline-flex;align-items:center;line-height:0}
+.logo img{height:46px;width:auto;display:block}
+.brand-sm .logo img{height:42px}
+.lg-dark{display:none!important}
+.ak[data-theme="dark"] .lg-light{display:none!important}
+.ak[data-theme="dark"] .lg-dark{display:block!important}
+@media(prefers-color-scheme:dark){.ak:not([data-theme="light"]) .lg-light{display:none!important}.ak:not([data-theme="light"]) .lg-dark{display:block!important}}
+@media(max-width:700px){.logo img{height:38px}}
 </style>
