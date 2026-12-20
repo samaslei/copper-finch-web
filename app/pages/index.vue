@@ -25,6 +25,11 @@ const theme = ref<ThemePreference>()
 const isDark = ref(false)
 
 function toggleTheme() {
+  const el = root.value
+  if (el) {
+    el.classList.add('theming')
+    window.setTimeout(() => el.classList.remove('theming'), 650)
+  }
   const nextTheme: ThemePreference = isDark.value ? 'light' : 'dark'
   isDark.value = !isDark.value
   theme.value = nextTheme
@@ -118,17 +123,14 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <section class="sec" id="features"><div class="w" style="padding:0"><span class="tag">Features</span><h2>Everything your semester needs.</h2><div class="bento">
 <div class="c big mint"><h3>Track your scores</h3><p>Log quizzes, lab exercises, and term exams. See where every subject stands.</p>
-<div class="sr first"><span>Data Structures</span><b>1.60</b><div class="pb"><i style="width:91%"></i></div></div>
-<div class="sr"><span>Calculus II · midterm</span><b>1.75</b><div class="pb"><i style="width:82%"></i></div></div>
-<div class="sr"><span>Purposive Communication</span><b>2.15</b><div class="pb"><i style="width:78%"></i></div></div>
-<svg viewBox="0 0 270 80" width="100%" style="margin-top:14px;overflow:visible"><path class="ln" d="M6 14 C50 18 70 50 110 44 S170 26 200 46 S240 62 254 60" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/><circle cx="254" cy="60" r="7" fill="var(--rust)"/></svg></div>
+<div class="ts-list"><div class="ts-row"><span class="badge flower" style="width:56px;height:56px">1.60</span><div class="ts-t"><b>Data Structures</b><small>3 units · 4 scores</small><em>Quiz 91% logged</em></div><span class="ts-go" aria-hidden="true">›</span></div><div class="ts-row"><span class="badge arch" style="width:56px;height:56px">1.75</span><div class="ts-t"><b>Calculus II</b><small>3 units · midterm</small><em>Midterm 82% logged</em></div><span class="ts-go" aria-hidden="true">›</span></div><div class="ts-row"><span class="badge cloud" style="width:56px;height:56px">2.15</span><div class="ts-t"><b>Purposive Communication</b><small>3 units · 2 scores</small><em>Needs 1 more score</em></div><span class="ts-go" aria-hidden="true">›</span></div></div></div>
 <div class="c big"><h3>Aim for a GWA</h3><p>Set the GWA you want. See the grades you need to get there.</p>
 <div class="need"><div class="arch">{{ needed[target] }}<small>NEED</small></div><div><b>Aiming for {{ target }}</b><span>Now at 1.88 estimated GWA</span></div></div>
 <div class="chips" role="group" aria-label="Target GWA"><i role="button" tabindex="0" :class="{ on: target === '1.75' }" :aria-pressed="target === '1.75'" @click="target = '1.75'" @keydown.enter="target = '1.75'" @keydown.space.prevent="target = '1.75'">1.75</i><i role="button" tabindex="0" :class="{ on: target === '2.00' }" :aria-pressed="target === '2.00'" @click="target = '2.00'" @keydown.enter="target = '2.00'" @keydown.space.prevent="target = '2.00'">2.00</i><i role="button" tabindex="0" :class="{ on: target === '2.25' }" :aria-pressed="target === '2.25'" @click="target = '2.25'" @keydown.enter="target = '2.25'" @keydown.space.prevent="target = '2.25'">2.25</i><i role="button" tabindex="0" :class="{ on: target === '2.50' }" :aria-pressed="target === '2.50'" @click="target = '2.50'" @keydown.enter="target = '2.50'" @keydown.space.prevent="target = '2.50'">2.50</i><i role="button" tabindex="0" :class="{ on: target === '3.00' }" :aria-pressed="target === '3.00'" @click="target = '3.00'" @keydown.enter="target = '3.00'" @keydown.space.prevent="target = '3.00'">3.00</i></div>
 <div class="gwa" style="margin-top:18px"><small>Estimated GWA</small><b>1.88</b><div class="bar"><i></i></div></div></div>
 <div class="c"><h3>Subjects</h3><p>Passing, in progress, INC or dropped, at a glance.</p><div class="g2"><div class="m"><span class="badge flower" style="width:62px;height:62px">1.60</span></div><div class="m"><span class="badge arch" style="width:56px;height:62px">2.50</span></div><div class="m"><span class="badge cloud" style="width:62px;height:62px">2.15</span></div><div class="m"><span class="badge sun" style="width:62px;height:62px">INC</span></div></div></div>
 <div class="c teal"><h3>Focus</h3><p>Pomodoro and stopwatch, tied to each subject.</p><div class="timer">25:00</div></div>
-<div class="c streak-card"><h3>Streak</h3><p>See how much you study each day.</p><div class="streak-visual"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fgA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d8330c"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs></svg><div class="wk" aria-label="Study activity over five days"><div class="bc"><svg class="bflame" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C22 14 36 20 36 34C36 44 29 50 20 50C11 50 4 44 4 34C4 26 9 22 12 16C13 22 16 24 17 24C16 16 17 8 20 2Z" fill="url(#fgA)"/><path class="in" d="M20 24C22 30 28 33 28 39C28 45 24 48 20 48C16 48 12 45 12 39C12 33 17 30 20 24Z" fill="#ffe27a"/></svg><i style="height:48%"></i></div><div class="bc"><svg class="bflame" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C22 14 36 20 36 34C36 44 29 50 20 50C11 50 4 44 4 34C4 26 9 22 12 16C13 22 16 24 17 24C16 16 17 8 20 2Z" fill="url(#fgA)"/><path class="in" d="M20 24C22 30 28 33 28 39C28 45 24 48 20 48C16 48 12 45 12 39C12 33 17 30 20 24Z" fill="#ffe27a"/></svg><i style="height:72%"></i></div><div class="bc"><svg class="bflame" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C22 14 36 20 36 34C36 44 29 50 20 50C11 50 4 44 4 34C4 26 9 22 12 16C13 22 16 24 17 24C16 16 17 8 20 2Z" fill="url(#fgA)"/><path class="in" d="M20 24C22 30 28 33 28 39C28 45 24 48 20 48C16 48 12 45 12 39C12 33 17 30 20 24Z" fill="#ffe27a"/></svg><i style="height:58%"></i></div><div class="bc"><svg class="bflame" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C22 14 36 20 36 34C36 44 29 50 20 50C11 50 4 44 4 34C4 26 9 22 12 16C13 22 16 24 17 24C16 16 17 8 20 2Z" fill="url(#fgA)"/><path class="in" d="M20 24C22 30 28 33 28 39C28 45 24 48 20 48C16 48 12 45 12 39C12 33 17 30 20 24Z" fill="#ffe27a"/></svg><i style="height:100%"></i></div><div class="bc"><svg class="bflame" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C22 14 36 20 36 34C36 44 29 50 20 50C11 50 4 44 4 34C4 26 9 22 12 16C13 22 16 24 17 24C16 16 17 8 20 2Z" fill="url(#fgA)"/><path class="in" d="M20 24C22 30 28 33 28 39C28 45 24 48 20 48C16 48 12 45 12 39C12 33 17 30 20 24Z" fill="#ffe27a"/></svg><i style="height:78%"></i></div></div><div class="streak-bottom"><div class="sn"><b>5</b><span>day streak</span></div></div></div></div>
+<div class="c streak-card"><h3>Streak</h3><p>See how much you study each day.</p><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fgA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d8330c"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs></svg><div class="streak-top"><span class="fw"><svg class="flame" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C22 14 36 20 36 34C36 44 29 50 20 50C11 50 4 44 4 34C4 26 9 22 12 16C13 22 16 24 17 24C16 16 17 8 20 2Z" fill="url(#fgA)"/><path class="in" d="M20 24C22 30 28 33 28 39C28 45 24 48 20 48C16 48 12 45 12 39C12 33 17 30 20 24Z" fill="#ffe27a"/></svg></span><div class="sn"><b>5</b><span>day streak</span></div></div><div class="wk" role="img" aria-label="Study activity over five days"><i style="height:62%"></i><i style="height:100%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:56%"></i></div></div>
 <div class="c mint task-card">
  <h3>Tasks & calendar</h3><p>Deadlines, quizzes and exams — all in one place.</p>
  <div class="calendar-panel">
@@ -200,7 +202,7 @@ onBeforeUnmount(() => observer?.disconnect())
 <section class="sec" id="faq"><div class="w" style="padding:0"><span class="tag">FAQ</span><h2>Good to know.</h2><div class="faq">
 <details open><summary>Is this my official GWA?</summary><p>No. It is a planning estimate. Your registrar has the official grade.</p></details>
 <details><summary>What happens to INC and dropped subjects?</summary><p>They stay on their cards and are left out of your GWA.</p></details>
-<details><summary>Do I need an account?</summary><p>No. Start as a guest and sync later.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Start as a guest and sync later. How we handle your data is in the <NuxtLink to="/privacy">Privacy policy</NuxtLink> and <NuxtLink to="/cookies">Cookie policy</NuxtLink>.</p></details>
 </div></div></section>
 
 <section class="cta" id="get"><span class="badge flower dr" style="width:90px;height:90px;left:5%;top:20px"></span><span class="badge arch dr" style="width:70px;height:78px;right:7%;top:30px;animation-delay:-2s"></span><span class="badge cloud dr" style="width:64px;height:64px;left:12%;bottom:24px;animation-delay:-4s"></span><span class="badge sun dr" style="width:76px;height:76px;right:12%;bottom:20px;animation-delay:-1s"></span><h2>Aim higher.</h2><p>Free to start. Plan your semester in minutes.</p>
@@ -223,7 +225,7 @@ onBeforeUnmount(() => observer?.disconnect())
         </div>
       </div>
     </div>
-    <div class="ft-bot"><span>© 2026 Akadi. All rights reserved.</span></div>
+    <div class="ft-bot"><span>© 2026 Akadi. All rights reserved.</span><nav class="ft-legal" aria-label="Legal"><NuxtLink to="/privacy">Privacy policy</NuxtLink><NuxtLink to="/terms">Terms</NuxtLink><NuxtLink to="/cookies">Cookies</NuxtLink><NuxtLink to="/data-deletion">Data deletion</NuxtLink></nav></div>
   </footer>
 </div>
 </div>
@@ -653,4 +655,35 @@ details[open] p{animation:up .4s both}
 .streak-card .wk{height:172px;padding-top:38px}
 .bc{height:100%;position:relative;gap:0;justify-content:flex-end}
 .bflame{position:absolute;top:-38px;left:0;right:0;margin:0 auto}
+/* streak card: flame + count on top, five glowing bars below */
+.streak-card .streak-top{display:flex;align-items:center;gap:14px;margin-top:22px}
+.streak-card .streak-top .fw{width:44px;height:54px;flex:none}
+.streak-card .streak-top .flame{width:44px;height:54px}
+.streak-card .streak-top .sn{align-items:flex-start;text-align:left}
+.streak-card .streak-top .sn b{font-size:52px;line-height:.9}
+.streak-card .streak-top .sn span{font-size:13px;margin-top:6px}
+.streak-card .wk{display:flex;height:132px;gap:10px;margin:22px 0 0;padding:0 2px;align-items:flex-end}
+.streak-card .wk i{flex:1;min-width:0;border-radius:12px 12px 5px 5px;background:linear-gradient(to top,#d8330c,#ff7a1a 58%,#ffc24a);box-shadow:0 0 18px #ff7a2a66,inset 0 1px 0 #ffffff55}
+/* track your scores: app-style subject rows */
+.ts-list{margin-top:18px;padding:10px;border-radius:24px;background:#ffffff59;display:grid;gap:8px}
+.ts-row{display:flex;align-items:center;gap:14px;background:var(--white);border-radius:18px;padding:10px 14px 10px 10px}
+.ts-row .badge{margin-right:2px}
+.ts-t{display:grid;gap:1px;min-width:0;flex:1}
+.ts-t b{font:700 16px "Bricolage Grotesque";color:var(--ink)}
+.ts-t small{font-size:13px;color:var(--mut)}
+.ts-t em{font:700 13px Figtree,sans-serif;font-style:normal;color:#166534}
+.ts-go{font-size:26px;line-height:1;color:var(--mut)}
+.ak[data-theme="dark"] .ts-t em{color:#7ddba3}
+@media(prefers-color-scheme:dark){.ak:not([data-theme="light"]) .ts-t em{color:#7ddba3}}
+/* footer legal links */
+.ft-bot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.ft-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ft-legal a{color:var(--ink)}.ft-legal a:hover{color:var(--rust)}
+.faq p a{color:var(--rust);text-decoration:underline}
+/* light/dark switch animation */
+@media(prefers-reduced-motion:no-preference){
+.ak.theming,.ak.theming *,.ak.theming *::before,.ak.theming *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease,fill .55s ease,stroke .55s ease!important}
+.ak.theming .tg svg{animation:tg-spin .6s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes tg-spin{from{transform:rotate(-120deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+}
 </style>
