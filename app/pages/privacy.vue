@@ -30,19 +30,22 @@ useHead({
       the current codebase and specifications.
     </p>
 
-    <CfAlert tone="info" title="No sign-in required for core compliance or guest planning">
+    <CfAlert tone="info" title="Current website and planned workspace features">
       <p>
-        You can view all compliance pages without an account. Per our business logic
-        specifications, guest student records are intended to stay on your device unless you
-        choose to register and synchronize with an account.
+        The active browser storage used by this website is listed below. Guest academic
+        workspace storage and browser authentication storage are planned, not active. Server
+        records marked as schema or API defined describe backend capabilities; they do not
+        mean every related feature is currently available in this website.
       </p>
     </CfAlert>
 
     <h2>1. Information Stored in Your Browser</h2>
     <p>
-      The table below lists every browser storage key currently active in
-      <code>copper-finch-web</code> as well as local storage mechanisms defined in the
-      product specifications for upcoming workspace and authentication features.
+      The table below distinguishes browser storage currently active in
+      <code>copper-finch-web</code> from storage mechanisms defined in the product
+      specifications for planned workspace and authentication features. Active storage
+      includes the cookie-consent choice and, when Preferences storage is allowed, the
+      selected theme. The site does not currently store guest academic records in IndexedDB.
     </p>
 
     <div class="cf-table-wrap">
@@ -74,11 +77,12 @@ useHead({
       </table>
     </div>
 
-    <h2>2. What the Server Will Record</h2>
+    <h2>2. Server Records in the API and Database Schema</h2>
     <p>
-      When you use online endpoints or sign in for cloud backup and synchronization, the
-      backend API (<code>copper-finch-api</code>) and Supabase PostgreSQL database schema
-      (<code>v1.0.0.sql</code>) define the following server-side records.
+      The backend API (<code>copper-finch-api</code>) and Supabase PostgreSQL database schema
+      (<code>v1.0.0.sql</code>) define the records below. The status column distinguishes
+      schema/API-defined features, planned records, and platform logs; it does not assert that
+      every schema-backed feature is currently exposed through the website.
     </p>
 
     <div class="cf-table-wrap">
@@ -118,8 +122,9 @@ useHead({
 
     <h2>3. Third-Party Services</h2>
     <p>
-      Only the hosting and database infrastructure configured in the repository and
-      specifications is used to operate the service:
+      The following providers are identified in the deployment configuration, API, or
+      specifications. Data flows depend on the service and feature being used, as described
+      for each provider:
     </p>
 
     <div class="cf-table-wrap">
@@ -158,23 +163,26 @@ useHead({
         rather than trusting client-supplied owner IDs.
       </li>
       <li>
-        <strong>No sale or ad profiling:</strong> Identifiable academic records are never sold
-        or used for advertising. Any future aggregate usage metrics will evaluate overall app
-        health without analyzing individual students&rsquo; grades.
+        <strong>Storage and consent:</strong> Cookie consent and theme preferences are stored
+        in the browser as described above. The optional aggregate-analytics consent category
+        is inactive, and no third-party behavioral analytics SDK is installed or called by
+        the web or API code.
       </li>
       <li>
-        <strong>Error log hygiene:</strong> Server error handlers return generic public
-        messages and do not expose internal database exceptions to clients.
+        <strong>API access and errors:</strong> The API resolves bearer credentials on the
+        server and derives the student identifier from the authenticated account. Database
+        row-level security policies scope student records to that identifier. API error
+        handlers return generic public messages for unexpected errors and write server-side
+        error logs.
       </li>
     </ul>
 
-    <h2>5. Retention, Deletion, and Applicable Law</h2>
+    <h2>5. Retention and Deletion</h2>
     <p>
-      You may clear browser-stored preferences at any time via site storage controls, or
-      request deletion of account and server-side records on our
-      <NuxtLink to="/data-deletion">Data Deletion</NuxtLink> page. Applicable privacy
-      obligations, including the Philippine Data Privacy Act where relevant, apply to the
-      collection and retention of personal data.
+      Browser-stored preferences remain until you opt out where applicable or clear site data.
+      Server-record deletion behavior and platform log retention are described in the tables
+      above. You can find instructions for requesting account and server-record deletion on
+      our <NuxtLink to="/data-deletion">Data Deletion</NuxtLink> page.
     </p>
 
     <h2>6. Contact</h2>

@@ -105,6 +105,9 @@ describe('Compliance UI and cookie consent flows', () => {
     expect(privacy.text()).toContain('student_profiles')
     expect(privacy.text()).toContain('Vercel Inc.')
     expect(privacy.text()).toContain('Supabase Inc.')
+    expect(privacy.text()).toContain(
+      'they do not mean every related feature is currently available in this website.',
+    )
 
     const terms = await mountSuspended(TermsPage)
     expect(terms.text()).toContain('planning estimates')
