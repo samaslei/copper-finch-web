@@ -229,7 +229,7 @@ export function getComplianceIdentity(): AppComplianceIdentity {
   const config = useRuntimeConfig()
   return {
     appName: String(config.public.appName || 'Akadi: Student Hub'),
-    appUrl: String(config.public.appUrl || 'https://akadi.example'),
+    appUrl: String(config.public.appUrl || 'https://akadi-student-hub.vercel.app'),
     contactEmail: String(config.public.contactEmail || 'privacy@akadi.example'),
     effectiveDate: String(config.public.effectiveDate || '2026-12-02'),
     companyName: String(config.public.companyName || 'Akadi'),

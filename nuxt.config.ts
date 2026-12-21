@@ -24,7 +24,7 @@ export default defineNuxtConfig({
     copperFinchApiProxyKey: process.env.COPPER_FINCH_API_PROXY_KEY || '',
     public: {
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'Akadi: Student Hub',
-      appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://akadi.example',
+      appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://akadi-student-hub.vercel.app',
       contactEmail: process.env.NUXT_PUBLIC_CONTACT_EMAIL || 'privacy@akadi.example',
       effectiveDate: process.env.NUXT_PUBLIC_EFFECTIVE_DATE || '2026-12-02',
       companyName: 'Akadi',
