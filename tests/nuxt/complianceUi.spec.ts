@@ -133,16 +133,21 @@ describe('Compliance UI and cookie consent flows', () => {
     expect(privacy.text()).toContain('Vercel Inc.')
     expect(privacy.text()).toContain('Supabase Inc.')
     expect(privacy.text()).toContain(
-      'they do not mean every related feature is currently available in this website.',
+      'it does not mean every feature is available through this website',
     )
+    expect(privacy.text()).toContain('13. Contact and Complaints')
+    expect(privacy.text()).toContain('does not send the draft to Akadi')
 
     const terms = await mountSuspended(TermsPage)
     expect(terms.text()).toContain('planning estimates')
     expect(terms.text()).toContain('1.00–5.00')
+    expect(terms.text()).toContain('11. Governing Law and Disputes')
 
     const cookies = await mountSuspended(CookiesPage)
     expect(cookies.text()).toContain('cookie_consent')
     expect(cookies.text()).toContain(COOKIE_CONSENT_STORAGE_KEY)
+    expect(cookies.text()).toContain('9. Contact')
+    expect(cookies.text()).toContain('inactive regardless of the choice saved')
 
     const deletion = await mountSuspended(DataDeletionPage)
     expect(deletion.text()).toContain('delete_auth_user_data()')

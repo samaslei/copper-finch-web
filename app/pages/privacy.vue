@@ -1,522 +1,256 @@
 <script setup lang="ts">
 import {
-  ABSENT_THIRD_PARTIES_STATEMENT,
   BROWSER_STORAGE_INVENTORY,
   SERVER_RECORDS_INVENTORY,
   THIRD_PARTIES_INVENTORY,
   getComplianceIdentity,
 } from '~/data/compliance'
 
-definePageMeta({
-  layout: 'compliance',
-})
+definePageMeta({ layout: 'compliance' })
 
 const identity = getComplianceIdentity()
 
-useHead({
-  title: 'Privacy Policy',
-})
+useHead({ title: 'Privacy Policy' })
 </script>
 
 <template>
-  <div class="privacy-policy">
-    <header class="privacy-hero">
-      <div class="privacy-hero__meta">
-        <span class="privacy-eyebrow">Privacy &amp; trust</span>
-        <CfBadge tone="accent">Effective {{ identity.effectiveDate }}</CfBadge>
-      </div>
-      <h1>Privacy Policy</h1>
-      <p class="privacy-hero__lead">
-        A clear view of what Akadi stores, what the backend defines, and which features are
-        currently active.
-      </p>
-      <p class="privacy-hero__identity">
-        This policy describes how <strong>{{ identity.appName }}</strong> (project code name
-        <strong>{{ identity.projectCodeName }}</strong>, operated by
-        <strong>{{ identity.companyName }}</strong>) handles information in your browser and
-        through its API. Every statement below reflects the current codebase and
-        specifications. <code>{{ identity.appUrl }}</code>
-      </p>
-    </header>
+  <div>
+    <span class="eyebrow">Your information</span>
+    <h1>Privacy Policy</h1>
+    <p class="lead">
+      How Akadi handles information on this website and how the product specifications
+      describe future or API-backed features.
+    </p>
+    <p>Effective {{ identity.effectiveDate }}</p>
 
-    <div class="privacy-summary" aria-label="Privacy overview">
-      <article class="privacy-summary__card">
-        <CfBadge tone="success">Active</CfBadge>
-        <h2>Browser preferences</h2>
-        <p>Consent choice and, if allowed, your light or dark theme.</p>
-      </article>
-      <article class="privacy-summary__card">
-        <CfBadge tone="warning">Planned</CfBadge>
-        <h2>Guest workspace</h2>
-        <p>Academic records in browser storage are not active yet.</p>
-      </article>
-      <article class="privacy-summary__card">
-        <CfBadge tone="info">API &amp; schema</CfBadge>
-        <h2>Server records</h2>
-        <p>See each record&rsquo;s status and documented deletion behavior below.</p>
-      </article>
+    <h2>1. Who Is Responsible for Your Information?</h2>
+    <p>
+      This website identifies the service as <strong>{{ identity.appName }}</strong>,
+      operated under the name <strong>{{ identity.companyName }}</strong>. The website
+      configuration does not identify a separate legal entity or a named Data Protection
+      Officer. For privacy questions, use the contact details in Section 13.
+    </p>
+
+    <h2>2. Information We Process</h2>
+    <p>Information handled by the current website includes:</p>
+    <ul>
+      <li>
+        <strong>Browser preferences:</strong> your cookie-consent decision and, when allowed,
+        your selected theme, as listed in the browser storage inventory below.
+      </li>
+      <li>
+        <strong>Contact form draft:</strong> the name, email address, topic, and message you
+        enter are assembled in the page to prepare a draft. The form does not send the draft
+        to Akadi or save it to server or browser storage; it attempts to copy the draft to
+        your clipboard.
+      </li>
+      <li>
+        <strong>Website operations:</strong> the configured hosting provider may receive
+        ordinary request information when serving the site, as described in the provider
+        inventory.
+      </li>
+    </ul>
+    <p>
+      The API and database specifications also define the following record types. Their
+      inclusion describes documented backend capabilities; it does not mean every feature
+      is available through this website or that every listed record is currently collected.
+    </p>
+    <div class="cf-table-wrap">
+      <table class="cf-table">
+        <thead>
+          <tr>
+            <th>Record / source</th>
+            <th>Status</th>
+            <th>Information and documented purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="record in SERVER_RECORDS_INVENTORY" :key="record.tableOrSource">
+            <td><code>{{ record.tableOrSource }}</code></td>
+            <td>{{ record.status }}</td>
+            <td>
+              <p><strong>Information:</strong> {{ record.dataRecorded }}</p>
+              <p><strong>Purpose:</strong> {{ record.purpose }}</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <p>
+      The current website does not ask for university portal credentials or import grades
+      from school portals.
+    </p>
 
-    <CfAlert tone="info" title="Current website and planned workspace features">
-      <p>
-        Guest academic workspace storage and browser authentication storage are planned, not
-        active. Server records marked as schema or API defined describe backend capabilities;
-        they do not mean every related feature is currently available in this website.
-      </p>
-    </CfAlert>
-
-    <div class="privacy-sections">
-      <section id="browser-storage" class="privacy-section" aria-labelledby="browser-storage-title">
-        <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">01</span>
-          <div>
-            <h2 id="browser-storage-title">Information Stored in Your Browser</h2>
-            <p>
-              Active storage includes the cookie-consent choice and, when Preferences storage
-              is allowed, the selected theme. The site does not currently store guest academic
-              records in IndexedDB.
-            </p>
-          </div>
-        </header>
-
-        <div class="cf-table-wrap">
-          <table class="cf-table">
-            <thead>
-              <tr>
-                <th>Key / Mechanism</th>
-                <th>Status</th>
-                <th>Purpose &amp; Retention</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="item in BROWSER_STORAGE_INVENTORY" :key="item.key">
-                <td>
-                  <code>{{ item.key }}</code>
-                  <div><small>{{ item.mechanism }} &middot; {{ item.category }}</small></div>
-                </td>
-                <td>
-                  <CfBadge :tone="item.status === 'Active now' ? 'success' : 'warning'">
-                    {{ item.status }}
-                  </CfBadge>
-                </td>
-                <td>
-                  <p>{{ item.purpose }}</p>
-                  <p><small>Retention: {{ item.retention }}</small></p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="server-records" class="privacy-section" aria-labelledby="server-records-title">
-        <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">02</span>
-          <div>
-            <h2 id="server-records-title">Server Records in the API and Database Schema</h2>
-            <p>
-              The backend API (<code>copper-finch-api</code>) and Supabase PostgreSQL database
-              schema (<code>v1.0.0.sql</code>) define these records. Statuses distinguish
-              schema/API-defined features, planned records, and platform logs; they do not
-              assert that every schema-backed feature is currently exposed through the website.
-            </p>
-          </div>
-        </header>
-
-        <div class="cf-table-wrap">
-          <table class="cf-table">
-            <thead>
-              <tr>
-                <th>Table / Source</th>
-                <th>Status</th>
-                <th>Data Recorded &amp; Deletion Behavior</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="record in SERVER_RECORDS_INVENTORY" :key="record.tableOrSource">
-                <td><code>{{ record.tableOrSource }}</code></td>
-                <td>
-                  <CfBadge
-                    :tone="
-                      record.status === 'Schema & API defined'
-                        ? 'info'
-                        : record.status === 'Planned'
-                          ? 'warning'
-                          : 'neutral'
-                    "
-                  >
-                    {{ record.status }}
-                  </CfBadge>
-                </td>
-                <td>
-                  <p><strong>Data:</strong> {{ record.dataRecorded }}</p>
-                  <p><strong>Purpose:</strong> {{ record.purpose }}</p>
-                  <p><strong>Deletion:</strong> {{ record.deletionBehavior }}</p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="contact-form" class="privacy-section" aria-labelledby="contact-form-title">
-        <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">03</span>
-          <div>
-            <h2 id="contact-form-title">Information You Enter on the Contact Page</h2>
-            <p>
-              The contact form uses your name, email address, selected topic, and message to
-              prepare a draft in the browser. Submitting the form does not send it to Akadi
-              or store it on a server or in browser storage.
-            </p>
-          </div>
-        </header>
-        <p>
-          The page attempts to copy the prepared draft to your device clipboard. If clipboard
-          access is unavailable or blocked, the draft is shown for manual copying. Clipboard
-          contents are controlled by your browser and operating system. To contact us, paste
-          the draft into an email addressed to
-          <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a>.
-        </p>
-      </section>
-
-      <section id="third-parties" class="privacy-section" aria-labelledby="third-parties-title">
-        <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">04</span>
-          <div>
-            <h2 id="third-parties-title">Third-Party Services</h2>
-            <p>
-              These providers are identified in deployment configuration, the API, or
-              specifications. Data flows depend on the service and feature being used.
-            </p>
-          </div>
-        </header>
-
-        <div class="cf-table-wrap">
-          <table class="cf-table">
-            <thead>
-              <tr>
-                <th>Provider</th>
-                <th>Role</th>
-                <th>Data Shared</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="provider in THIRD_PARTIES_INVENTORY" :key="provider.name">
-                <td>
-                  <strong>{{ provider.name }}</strong>
-                  <div><small>{{ provider.status }}</small></div>
-                </td>
-                <td>{{ provider.role }}</td>
-                <td>
-                  <p>{{ provider.dataShared }}</p>
-                  <p><small>Code/Spec basis: {{ provider.reference }}</small></p>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="privacy-note">{{ ABSENT_THIRD_PARTIES_STATEMENT }}</p>
-      </section>
-
-      <section id="data-protection" class="privacy-section" aria-labelledby="data-protection-title">
-        <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">05</span>
-          <div>
-            <h2 id="data-protection-title">How We Use and Protect Data</h2>
-            <p>These safeguards and storage choices are reflected in the code and database policies.</p>
-          </div>
-        </header>
-
-        <div class="privacy-controls">
-          <article class="privacy-control">
-            <span class="privacy-control__label">Account boundaries</span>
-            <h3>Student data isolation</h3>
-            <p>
-              Server tables enforce Row-Level Security keyed by
-              <code>student_uuid = auth.uid()</code>. The API assigns
-              <code>student_uuid</code> and <code>created_by</code> from the authenticated
-              session rather than trusting client-supplied owner IDs.
-            </p>
-          </article>
-          <article class="privacy-control">
-            <span class="privacy-control__label">Browser choices</span>
-            <h3>Storage and consent</h3>
-            <p>
-              Cookie consent and theme preferences are stored in the browser as described
-              above. The optional aggregate-analytics consent category is inactive, and no
-              third-party behavioral analytics SDK is installed or called by the web or API
-              code.
-            </p>
-          </article>
-          <article class="privacy-control">
-            <span class="privacy-control__label">API operation</span>
-            <h3>Access and errors</h3>
-            <p>
-              The API resolves bearer credentials on the server and derives the student
-              identifier from the authenticated account. Unexpected errors receive generic
-              public messages while server-side error logs are written.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="retention" class="privacy-section privacy-section--compact" aria-labelledby="retention-title">
-        <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">06</span>
-          <div>
-            <h2 id="retention-title">Retention and Deletion</h2>
-            <p>
-              Browser-stored preferences remain until you opt out where applicable or clear
-              site data. Server-record deletion behavior and platform log retention are
-              described in the inventories above.
-            </p>
-          </div>
-        </header>
-        <NuxtLink class="privacy-action" to="/data-deletion">
-          Read data deletion instructions
-          <span aria-hidden="true">&rarr;</span>
-        </NuxtLink>
-      </section>
-
-      <section id="contact" class="privacy-contact" aria-labelledby="contact-title">
-        <div>
-          <span class="privacy-eyebrow">Questions?</span>
-          <h2 id="contact-title">Contact us about privacy</h2>
-          <p>For privacy inquiries or data rights requests, email our privacy contact.</p>
-          <p>Or use the <NuxtLink to="/contact">contact page</NuxtLink> to prepare an email draft.</p>
-        </div>
-        <a class="privacy-contact__link" :href="`mailto:${identity.contactEmail}`">
-          {{ identity.contactEmail }}
-        </a>
-      </section>
+    <h2>3. How Information Is Collected and Stored</h2>
+    <h3>Website use</h3>
+    <p>
+      The website stores consent and, when permitted, theme preferences in browser
+      <code>localStorage</code>. It sets no HTTP cookies. Contact form information is
+      assembled temporarily in the page and offered for copying; it is not transmitted by
+      the form. If you choose to email the draft, your email application and email provider
+      handle that message.
+    </p>
+    <div class="cf-table-wrap">
+      <table class="cf-table">
+        <thead>
+          <tr>
+            <th>Storage</th>
+            <th>Status</th>
+            <th>Purpose and retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in BROWSER_STORAGE_INVENTORY" :key="item.key">
+            <td>
+              <code>{{ item.key }}</code>
+              <div><small>{{ item.mechanism }} · {{ item.category }}</small></div>
+            </td>
+            <td>{{ item.status }}</td>
+            <td>
+              <p>{{ item.purpose }}</p>
+              <p><small>{{ item.retention }}</small></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <h3>Guest and registered use</h3>
+    <p>
+      Guest academic-record storage and browser authentication storage are marked as planned
+      in the inventory; they are not active in this web client. The API defines
+      bearer-authenticated routes and server records, but this website does not currently
+      provide student sign-up, sign-in, or synchronization screens.
+    </p>
+
+    <h2>4. Purposes and Legal Bases</h2>
+    <p>
+      On this website, the consent preference is used to retain the choice you make, and the
+      optional theme preference is used to remember your selected appearance. The contact
+      form prepares a message for you to copy and send yourself.
+    </p>
+    <p>
+      The API and database inventory describes technical purposes for documented records.
+      This policy reports those technical purposes and does not claim that inactive or
+      unexposed API flows are currently operating.
+    </p>
+
+    <h2>5. Sharing and Recipients</h2>
+    <p>
+      The following providers are named in deployment configuration, API code, or project
+      specifications. Status and data descriptions distinguish configured infrastructure
+      from features that are not exposed by this website.
+    </p>
+    <div class="cf-table-wrap">
+      <table class="cf-table">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Role and status</th>
+            <th>Documented data flow</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="provider in THIRD_PARTIES_INVENTORY" :key="provider.name">
+            <td><strong>{{ provider.name }}</strong></td>
+            <td>{{ provider.role }} · {{ provider.status }}</td>
+            <td>
+              <p>{{ provider.dataShared }}</p>
+              <p><small>Basis: {{ provider.reference }}</small></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Submitting the contact form does not transmit its contents to these providers through
+      an Akadi form endpoint; the form has no such endpoint.
+    </p>
+
+    <h2>6. International Transfers</h2>
+    <p>
+      The web repository does not document the processing locations for each provider or
+      establish a complete data-transfer map. We therefore cannot confirm a specific storage
+      country or international transfer arrangement from this website's code and
+      specifications.
+    </p>
+
+    <h2>7. Retention and Disposal</h2>
+    <ul>
+      <li>
+        <strong>Browser preferences:</strong> remain in your browser until you opt out where
+        applicable or clear site data, as described in the storage inventory.
+      </li>
+      <li>
+        <strong>Contact form draft:</strong> is not submitted to Akadi or saved to browser
+        storage by the form. A copied draft remains subject to your browser and operating
+        system clipboard behavior.
+      </li>
+      <li>
+        <strong>API-defined records:</strong> the documented deletion behavior is described
+        on the <NuxtLink to="/data-deletion">Data Deletion</NuxtLink> page and in the record
+        inventory. Those backend definitions do not mean this website currently exposes the
+        related account features.
+      </li>
+      <li>
+        <strong>Operational logs:</strong> the repository identifies hosting and API logs
+        but does not publish a single retention period for all providers.
+      </li>
+    </ul>
+
+    <h2>8. Security and Personal Data Breaches</h2>
+    <p>
+      The API code and database policies define bearer-token checks, student-scoped
+      authorization, and Row-Level Security for protected records. These controls describe
+      the documented API implementation; they are not a guarantee of absolute security or
+      a statement that all API features are available through this website.
+    </p>
+    <p>
+      This web repository does not document an end-to-end breach notification procedure or
+      commit to a specific notification timeline.
+    </p>
+
+    <h2>9. Privacy Requests</h2>
+    <p>
+      The contact page lets you prepare a message about privacy, access or correction, or
+      data deletion. It does not submit requests automatically. Send a prepared message to
+      <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a>. Which
+      rights apply depends on the circumstances and applicable law; this page does not
+      promise a particular outcome or response period.
+    </p>
+
+    <h2>10. Account Deletion and Data Control</h2>
+    <p>
+      This web client does not currently provide student accounts or guest academic-record
+      storage. For browser preferences, use cookie settings or clear the relevant site data.
+      The API and database specifications document account deletion behavior for
+      account-backed records; current request instructions are on the
+      <NuxtLink to="/data-deletion">Data Deletion</NuxtLink> page.
+    </p>
+
+    <h2>11. Children and Minors</h2>
+    <p>
+      Product materials describe Akadi as a student-focused academic planner. The website
+      does not request a visitor's age in its contact form. The repository does not specify
+      an age-verification flow or an age-specific data-processing workflow.
+    </p>
+
+    <h2>12. Changes to This Policy</h2>
+    <p>
+      This page's effective date is supplied by the public compliance configuration.
+      Storage keys, server-record definitions, deletion behavior, or providers should be
+      reflected here when they change.
+    </p>
+
+    <h2>13. Contact and Complaints</h2>
+    <p>
+      For privacy questions or requests, contact {{ identity.companyName }} at
+      <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a>, or use
+      the <NuxtLink to="/contact">contact page</NuxtLink> to prepare an email draft.
+    </p>
+    <p>
+      The website does not identify a separate legal entity or designated Data Protection
+      Officer. The provider references above identify their documented roles and sources;
+      they are not links to provider privacy notices.
+    </p>
   </div>
 </template>
-
-<style scoped>
-.privacy-policy {
-  display: grid;
-  gap: var(--cf-space-6);
-}
-
-.privacy-hero {
-  padding: var(--cf-space-6);
-  border: 1px solid var(--cf-color-border);
-  border-radius: var(--cf-radius-lg);
-  background: var(--cf-color-surface-subtle);
-}
-
-.privacy-hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--cf-space-3);
-  margin-bottom: var(--cf-space-5);
-}
-
-.privacy-eyebrow,
-.privacy-control__label {
-  color: var(--cf-color-accent-ink);
-  font-size: var(--cf-text-xs);
-  font-weight: var(--cf-weight-bold);
-  text-transform: uppercase;
-}
-
-.privacy-hero h1 {
-  margin-bottom: var(--cf-space-3);
-  font-size: var(--cf-text-4xl);
-}
-
-.privacy-hero__lead {
-  margin-bottom: var(--cf-space-4);
-  color: var(--cf-color-text);
-  font-size: var(--cf-text-lg);
-  line-height: var(--cf-leading-snug);
-}
-
-.privacy-hero__identity {
-  margin-bottom: 0;
-  color: var(--cf-color-text-muted);
-  font-size: var(--cf-text-sm);
-}
-
-.privacy-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--cf-space-3);
-}
-
-.privacy-summary__card {
-  min-width: 0;
-  padding: var(--cf-space-4);
-  border: 1px solid var(--cf-color-border);
-  border-radius: var(--cf-radius-md);
-  background: var(--cf-color-surface);
-  box-shadow: var(--cf-shadow-sm);
-}
-
-.privacy-summary__card h2 {
-  margin: var(--cf-space-3) 0 var(--cf-space-2);
-  border-top: 0;
-  padding-top: 0;
-  font-size: var(--cf-text-base);
-  line-height: var(--cf-leading-snug);
-}
-
-.privacy-summary__card p {
-  margin-bottom: 0;
-  color: var(--cf-color-text-muted);
-  font-size: var(--cf-text-sm);
-}
-
-.privacy-sections {
-  display: grid;
-  gap: var(--cf-space-5);
-}
-
-.privacy-section,
-.privacy-contact {
-  min-width: 0;
-  padding: var(--cf-space-6);
-  border: 1px solid var(--cf-color-border);
-  border-radius: var(--cf-radius-lg);
-  background: var(--cf-color-surface);
-  box-shadow: var(--cf-shadow-sm);
-}
-
-.privacy-section__heading {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--cf-space-4);
-  margin-bottom: var(--cf-space-5);
-}
-
-.privacy-section__number {
-  display: inline-flex;
-  width: var(--cf-space-10);
-  height: var(--cf-space-10);
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--cf-radius-pill);
-  background: var(--cf-color-accent-soft);
-  color: var(--cf-color-accent-ink);
-  font-size: var(--cf-text-sm);
-  font-weight: var(--cf-weight-bold);
-}
-
-.privacy-section__heading h2,
-.privacy-contact h2 {
-  margin: 0 0 var(--cf-space-2);
-  border-top: 0;
-  padding-top: 0;
-  font-size: var(--cf-text-xl);
-}
-
-.privacy-section__heading p,
-.privacy-contact p {
-  margin-bottom: 0;
-  color: var(--cf-color-text-muted);
-  font-size: var(--cf-text-sm);
-}
-
-.privacy-section .cf-table-wrap {
-  margin-bottom: 0;
-}
-
-.privacy-section .cf-table p:last-child {
-  margin-bottom: 0;
-}
-
-.privacy-note {
-  margin: var(--cf-space-4) 0 0;
-  color: var(--cf-color-text-muted);
-  font-size: var(--cf-text-sm);
-}
-
-.privacy-controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--cf-space-3);
-}
-
-.privacy-control {
-  padding: var(--cf-space-4);
-  border: 1px solid var(--cf-color-border);
-  border-radius: var(--cf-radius-md);
-  background: var(--cf-color-surface-subtle);
-}
-
-.privacy-control h3 {
-  margin: var(--cf-space-2) 0;
-  font-size: var(--cf-text-base);
-}
-
-.privacy-control p {
-  margin-bottom: 0;
-  color: var(--cf-color-text-muted);
-  font-size: var(--cf-text-sm);
-}
-
-.privacy-action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--cf-space-2);
-  margin-left: calc(var(--cf-space-10) + var(--cf-space-4));
-  font-weight: var(--cf-weight-semibold);
-}
-
-.privacy-action span {
-  transition: transform var(--cf-transition-fast);
-}
-
-.privacy-action:hover span {
-  transform: translateX(var(--cf-space-1));
-}
-
-.privacy-contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--cf-space-4);
-  background: var(--cf-color-secondary-soft);
-}
-
-.privacy-contact h2 {
-  margin-top: var(--cf-space-2);
-}
-
-.privacy-contact__link {
-  font-weight: var(--cf-weight-semibold);
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 700px) {
-  .privacy-summary,
-  .privacy-controls {
-    grid-template-columns: 1fr;
-  }
-
-  .privacy-hero,
-  .privacy-section,
-  .privacy-contact {
-    padding: var(--cf-space-4);
-  }
-
-  .privacy-hero h1 {
-    font-size: var(--cf-text-3xl);
-  }
-
-  .privacy-section__heading {
-    gap: var(--cf-space-3);
-  }
-
-  .privacy-action {
-    margin-left: 0;
-  }
-}
-</style>
