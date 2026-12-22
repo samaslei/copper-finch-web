@@ -134,6 +134,11 @@ describe('Compliance UI and cookie consent flows', () => {
     expect(wrapper.find('.site-header').exists()).toBe(true)
     expect(wrapper.find('.site-footer').exists()).toBe(true)
     expect(wrapper.find('.compliance-layout').exists()).toBe(true)
+    expect(wrapper.find('.doc-brand img').attributes('src')).toBe('/img/logo-dark.png')
+    expect(wrapper.find('.doc-head nav').text()).toContain('Features')
+
+    await wrapper.find('.doc-cookie-btn').trigger('click')
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
     expect(wrapper.text()).toContain('Privacy Policy')
   })
 })

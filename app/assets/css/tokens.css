@@ -102,3 +102,48 @@
   /* Transitions */
   --cf-transition-fast: 150ms ease;
 }
+
+/* Dark palette for the compliance document shell and its global cookie controls. */
+:root.akadi-doc {
+  color-scheme: dark;
+
+  --cf-color-bg: #1b1311;
+  --cf-color-surface: #2e211d;
+  --cf-color-surface-subtle: #241915;
+  --cf-color-surface-hover: #3a2a25;
+  --cf-color-text: #fff1ea;
+  --cf-color-text-muted: #c2aaa0;
+  --cf-color-text-inverse: #1b1311;
+
+  --cf-color-accent: #e0805c;
+  --cf-color-accent-hover: #ea9272;
+  --cf-color-accent-soft: #3a231b;
+  --cf-color-accent-ink: #f2a487;
+  --cf-color-secondary: #2fb5a0;
+  --cf-color-secondary-hover: #53cbb7;
+  --cf-color-secondary-soft: #0f3a35;
+
+  --cf-color-border: #4a3530;
+  --cf-color-border-strong: #684c42;
+  --cf-color-focus: #e0805c;
+  --cf-shadow-focus: 0 0 0 3px rgba(224, 128, 92, 0.45);
+
+  --cf-color-success: #7ddba3;
+  --cf-color-success-soft: #10281b;
+  --cf-color-success-border: #1f5a38;
+  --cf-color-warning: #f0c36a;
+  --cf-color-warning-soft: #33260f;
+  --cf-color-warning-border: #6b4d17;
+  --cf-color-danger: #ff9b95;
+  --cf-color-danger-hover: #ffb3af;
+  --cf-color-danger-soft: #351716;
+  --cf-color-danger-border: #6e2c2a;
+  --cf-color-info: #9ec0ff;
+  --cf-color-info-soft: #14213a;
+  --cf-color-info-border: #2a417a;
+
+  --cf-color-backdrop: rgba(0, 0, 0, 0.7);
+  --cf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --cf-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.32);
+  --cf-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
