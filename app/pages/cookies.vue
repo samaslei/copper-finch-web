@@ -110,7 +110,8 @@ useHead({
     <h2>5. Contact</h2>
     <p>
       Questions about cookies or local storage can be sent to
-      <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a>.
+      <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a> or
+      prepared through the <NuxtLink to="/contact">contact page</NuxtLink>.
     </p>
   </div>
 </template>

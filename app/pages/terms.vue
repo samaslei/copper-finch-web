@@ -44,28 +44,27 @@ useHead({
       </p>
     </CfAlert>
 
-    <h2>2. Guest Mode and Optional Accounts</h2>
+    <h2>2. Current Website Features</h2>
     <ul>
       <li>
-        <strong>Guest use:</strong> Core planning workflows are designed to work on your
-        device without creating an account. Guest records stored in browser storage are not
-        synced to a server and can be lost if you clear browser data or change devices.
+        The web client currently provides the landing page and compliance pages, along with
+        cookie-consent and optional theme preferences.
       </li>
       <li>
-        <strong>Account sync:</strong> When authentication and sync are enabled, creating an
-        account allows supported academic records to be backed up and synchronized across
-        devices via <code>copper-finch-api</code> and Supabase.
+        Academic workspace features, guest academic-record storage, and student sign-in and
+        synchronization are described in project specifications but are not currently
+        exposed by this web client.
       </li>
       <li>
-        <strong>Theme preference:</strong> If you allow Preferences storage, your selected
-        light or dark theme is saved in browser storage under
-        <code>{{ THEME_PREFERENCE_STORAGE_KEY }}</code>. Opting out removes the saved choice.
-      </li>
-      <li>
-        <strong>No institutional roles:</strong> The MVP supports individual students only;
-        there are no teacher, parent, or university administrator accounts.
+        The contact form prepares a message in your browser and attempts to copy it to your
+        clipboard. It does not send the message; you must paste and email it yourself.
       </li>
     </ul>
+    <p>
+      If you allow Preferences storage, the selected light or dark theme is saved in browser
+      storage under <code>{{ THEME_PREFERENCE_STORAGE_KEY }}</code>. Opting out removes the
+      saved choice.
+    </p>
 
     <h2>3. Acceptable Use</h2>
     <p>You agree not to:</p>
@@ -86,18 +85,18 @@ useHead({
 
     <h2>4. Service Availability &amp; MVP Status</h2>
     <p>
-      {{ identity.appName }} is provided free of charge during MVP development with no
-      advertising or paid tiers. Hosting on Vercel Hobby limits server functions to a
-      10-second timeout, and backend authentication currently uses development stub tokens
-      until full student sign-in is deployed. We may update, suspend, or discontinue
-      features as development progresses.
+      The website and its features may change, be temporarily unavailable, or be
+      discontinued as development progresses. The academic workspace, browser guest-record
+      storage, and sign-in/synchronization features described in project specifications are
+      not currently exposed by this web client.
     </p>
 
     <h2>5. Policy Updates &amp; Contact</h2>
     <p>
-      When storage keys, server data schemas, or third-party providers change, we update
-      these compliance documents and their effective date. Questions may be sent to
+      Questions may be sent to
       <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a>.
+      You can also use the <NuxtLink to="/contact">contact page</NuxtLink>; its form only
+      prepares a draft and does not send it.
     </p>
   </div>
 </template>

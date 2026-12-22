@@ -25,8 +25,8 @@ export default defineNuxtConfig({
     public: {
       appName: process.env.NUXT_PUBLIC_APP_NAME || 'Akadi: Student Hub',
       appUrl: process.env.NUXT_PUBLIC_APP_URL || 'https://akadi-student-hub.vercel.app',
-      contactEmail: process.env.NUXT_PUBLIC_CONTACT_EMAIL || 'privacy@akadi.example',
-      effectiveDate: process.env.NUXT_PUBLIC_EFFECTIVE_DATE || '2026-12-02',
+      contactEmail: process.env.NUXT_PUBLIC_CONTACT_EMAIL || 'pjmmadijanon@gmail.com',
+      effectiveDate: process.env.NUXT_PUBLIC_EFFECTIVE_DATE || '2026-12-22',
       companyName: 'Akadi',
       projectCodeName: 'Copper Finch',
     },
@@ -37,11 +37,21 @@ export default defineNuxtConfig({
     '/terms': { prerender: true },
     '/cookies': { prerender: true },
     '/data-deletion': { prerender: true },
+    '/about': { prerender: true },
+    '/contact': { prerender: true },
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/privacy', '/terms', '/cookies', '/data-deletion'],
+      routes: [
+        '/',
+        '/privacy',
+        '/terms',
+        '/cookies',
+        '/data-deletion',
+        '/about',
+        '/contact',
+      ],
     },
     vercel: {
       functions: {

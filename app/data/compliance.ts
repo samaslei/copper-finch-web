@@ -230,8 +230,8 @@ export function getComplianceIdentity(): AppComplianceIdentity {
   return {
     appName: String(config.public.appName || 'Akadi: Student Hub'),
     appUrl: String(config.public.appUrl || 'https://akadi-student-hub.vercel.app'),
-    contactEmail: String(config.public.contactEmail || 'privacy@akadi.example'),
-    effectiveDate: String(config.public.effectiveDate || '2026-12-02'),
+    contactEmail: String(config.public.contactEmail || 'pjmmadijanon@gmail.com'),
+    effectiveDate: String(config.public.effectiveDate || '2026-12-22'),
     companyName: String(config.public.companyName || 'Akadi'),
     projectCodeName: String(config.public.projectCodeName || 'Copper Finch'),
     policyVersion: COOKIE_CONSENT_VERSION,

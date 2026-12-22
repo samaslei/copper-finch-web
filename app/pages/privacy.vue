@@ -159,9 +159,30 @@ useHead({
         </div>
       </section>
 
-      <section id="third-parties" class="privacy-section" aria-labelledby="third-parties-title">
+      <section id="contact-form" class="privacy-section" aria-labelledby="contact-form-title">
         <header class="privacy-section__heading">
           <span class="privacy-section__number" aria-hidden="true">03</span>
+          <div>
+            <h2 id="contact-form-title">Information You Enter on the Contact Page</h2>
+            <p>
+              The contact form uses your name, email address, selected topic, and message to
+              prepare a draft in the browser. Submitting the form does not send it to Akadi
+              or store it on a server or in browser storage.
+            </p>
+          </div>
+        </header>
+        <p>
+          The page attempts to copy the prepared draft to your device clipboard. If clipboard
+          access is unavailable or blocked, the draft is shown for manual copying. Clipboard
+          contents are controlled by your browser and operating system. To contact us, paste
+          the draft into an email addressed to
+          <a :href="`mailto:${identity.contactEmail}`">{{ identity.contactEmail }}</a>.
+        </p>
+      </section>
+
+      <section id="third-parties" class="privacy-section" aria-labelledby="third-parties-title">
+        <header class="privacy-section__heading">
+          <span class="privacy-section__number" aria-hidden="true">04</span>
           <div>
             <h2 id="third-parties-title">Third-Party Services</h2>
             <p>
@@ -201,7 +222,7 @@ useHead({
 
       <section id="data-protection" class="privacy-section" aria-labelledby="data-protection-title">
         <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">04</span>
+          <span class="privacy-section__number" aria-hidden="true">05</span>
           <div>
             <h2 id="data-protection-title">How We Use and Protect Data</h2>
             <p>These safeguards and storage choices are reflected in the code and database policies.</p>
@@ -243,7 +264,7 @@ useHead({
 
       <section id="retention" class="privacy-section privacy-section--compact" aria-labelledby="retention-title">
         <header class="privacy-section__heading">
-          <span class="privacy-section__number" aria-hidden="true">05</span>
+          <span class="privacy-section__number" aria-hidden="true">06</span>
           <div>
             <h2 id="retention-title">Retention and Deletion</h2>
             <p>
@@ -264,6 +285,7 @@ useHead({
           <span class="privacy-eyebrow">Questions?</span>
           <h2 id="contact-title">Contact us about privacy</h2>
           <p>For privacy inquiries or data rights requests, email our privacy contact.</p>
+          <p>Or use the <NuxtLink to="/contact">contact page</NuxtLink> to prepare an email draft.</p>
         </div>
         <a class="privacy-contact__link" :href="`mailto:${identity.contactEmail}`">
           {{ identity.contactEmail }}

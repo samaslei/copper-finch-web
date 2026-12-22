@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import { beforeEach, describe, expect, it } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import App from '../../app/app.vue'
 import SiteHeader from '../../app/components/SiteHeader.vue'
@@ -10,6 +11,8 @@ import PrivacyPage from '../../app/pages/privacy.vue'
 import TermsPage from '../../app/pages/terms.vue'
 import CookiesPage from '../../app/pages/cookies.vue'
 import DataDeletionPage from '../../app/pages/data-deletion.vue'
+import AboutPage from '../../app/pages/about.vue'
+import ContactPage from '../../app/pages/contact.vue'
 import {
   COOKIE_CONSENT_STORAGE_KEY,
   clearCookieConsent,
@@ -45,6 +48,30 @@ describe('Compliance UI and cookie consent flows', () => {
     expect(isManageModalOpen.value).toBe(false)
     await wrapper.find('.site-footer__cookie-btn').trigger('click')
     expect(isManageModalOpen.value).toBe(true)
+  })
+
+  it('renders About and Contact pages and prepares a copyable, unsent contact draft', async () => {
+    const about = await mountSuspended(AboutPage)
+    expect(about.text()).toContain('About Akadi')
+    expect(about.text()).toContain('Meet the Developers')
+    expect(about.text()).toContain('not yet expose the full academic workspace')
+
+    const contact = await mountSuspended(ContactPage)
+    await contact.find('#name').setValue('Test Student')
+    await contact.find('#email').setValue('student@example.com')
+    await contact.find('#topic').setValue('Technical issue')
+    await contact.find('#message').setValue('The page did not load.')
+    await contact.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(contact.text()).toContain('does not send the message to Akadi')
+    expect(contact.find('[role="status"]').text()).toMatch(/clipboard|copied/i)
+    expect((contact.find('#prepared-message').element as HTMLTextAreaElement).value).toContain(
+      'Name: Test Student',
+    )
+    expect((contact.find('#prepared-message').element as HTMLTextAreaElement).value).toContain(
+      'The page did not load.',
+    )
   })
 
   it('shows one-time CookieNotice until choice is saved in browser storage', async () => {
@@ -136,6 +163,9 @@ describe('Compliance UI and cookie consent flows', () => {
     expect(wrapper.find('.compliance-layout').exists()).toBe(true)
     expect(wrapper.find('.doc-brand img').attributes('src')).toBe('/img/logo-dark.png')
     expect(wrapper.find('.doc-head nav').text()).toContain('Features')
+    const siteLinks = wrapper.find('.doc-links').findAll('a')
+    expect(siteLinks.map((link) => link.attributes('href'))).toContain('/about')
+    expect(siteLinks.map((link) => link.attributes('href'))).toContain('/contact')
 
     await wrapper.find('.doc-cookie-btn').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(true)

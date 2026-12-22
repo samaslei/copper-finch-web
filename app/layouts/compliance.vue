@@ -39,6 +39,8 @@ useHead({
           &copy; {{ copyrightYear }} {{ identity.companyName }}. All rights reserved.
         </p>
         <nav class="doc-links" aria-label="Legal and site links">
+          <NuxtLink to="/about">About</NuxtLink>
+          <NuxtLink to="/contact">Contact</NuxtLink>
           <NuxtLink v-for="link in COMPLIANCE_NAV_LINKS" :key="link.to" :to="link.to">
             {{ link.label }}
           </NuxtLink>
@@ -180,6 +182,114 @@ useHead({
   border-radius: var(--cf-radius-lg);
 }
 
+.doc-article :deep(.eyebrow) {
+  display: inline-block;
+  padding: var(--cf-space-1) var(--cf-space-3);
+  border: 1px solid var(--cf-color-border);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-color-surface-subtle);
+  color: var(--cf-color-accent);
+  font-size: var(--cf-text-xs);
+  font-weight: var(--cf-weight-bold);
+  text-transform: uppercase;
+}
+
+.doc-article :deep(.lead) {
+  color: var(--cf-color-text-muted);
+  font-size: var(--cf-text-lg);
+}
+
+.doc-article :deep(.panel) {
+  margin-block: var(--cf-space-6);
+  padding: var(--cf-space-6);
+  border: 1px solid var(--cf-color-border);
+  border-radius: var(--cf-radius-lg);
+  background: var(--cf-color-surface);
+  box-shadow: var(--cf-shadow-sm);
+}
+
+.doc-article :deep(.panel h2:first-child) {
+  margin-top: 0;
+}
+
+.doc-article :deep(.note) {
+  margin-block: var(--cf-space-6);
+  padding: var(--cf-space-4);
+  border-left: 3px solid var(--cf-color-accent);
+  border-radius: 0 var(--cf-radius-md) var(--cf-radius-md) 0;
+  background: var(--cf-color-surface-subtle);
+  color: var(--cf-color-text-muted);
+  font-size: var(--cf-text-sm);
+}
+
+.doc-article :deep(.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cf-space-3) var(--cf-space-5);
+  border: 1px solid var(--cf-color-accent);
+  border-radius: var(--cf-radius-pill);
+  background: var(--cf-color-accent);
+  color: var(--cf-color-text-inverse);
+  font: inherit;
+  font-weight: var(--cf-weight-semibold);
+  cursor: pointer;
+}
+
+.doc-article :deep(.btn:hover) {
+  border-color: var(--cf-color-accent-hover);
+  background: var(--cf-color-accent-hover);
+  color: var(--cf-color-text-inverse);
+  text-decoration: none;
+}
+
+.doc-article :deep(label) {
+  display: block;
+  margin: var(--cf-space-4) 0 var(--cf-space-1);
+  color: var(--cf-color-text);
+  font-size: var(--cf-text-sm);
+  font-weight: var(--cf-weight-semibold);
+}
+
+.doc-article :deep(input),
+.doc-article :deep(textarea),
+.doc-article :deep(select) {
+  width: 100%;
+  padding: var(--cf-space-3);
+  border: 1px solid var(--cf-color-border-strong);
+  border-radius: var(--cf-radius-md);
+  background: var(--cf-color-surface-subtle);
+  color: var(--cf-color-text);
+  font: inherit;
+}
+
+.doc-article :deep(textarea) {
+  resize: vertical;
+}
+
+.doc-article :deep(.formrow) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cf-space-4);
+}
+
+.doc-article :deep(.form-note) {
+  margin-block: var(--cf-space-4);
+  font-size: var(--cf-text-sm);
+}
+
+.doc-article :deep(.prepared-message) {
+  margin-top: var(--cf-space-4);
+}
+
+.doc-article :deep(.developers) {
+  margin-top: var(--cf-space-8);
+}
+
+.doc-article :deep(.developers h3) {
+  color: var(--cf-color-accent);
+}
+
 .doc-foot {
   padding-block: var(--cf-space-5) var(--cf-space-8);
   border-top: 1px solid var(--cf-color-border);
@@ -229,6 +339,10 @@ useHead({
 
   .doc-article :deep(h1) {
     font-size: var(--cf-text-3xl);
+  }
+
+  .doc-article :deep(.formrow) {
+    grid-template-columns: 1fr;
   }
 }
 </style>
