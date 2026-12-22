@@ -225,7 +225,7 @@ onBeforeUnmount(() => observer?.disconnect())
         </div>
       </div>
     </div>
-    <div class="ft-bot"><span>© 2026 Akadi. All rights reserved.</span><nav class="ft-legal" aria-label="Legal"><NuxtLink to="/privacy">Privacy policy</NuxtLink><NuxtLink to="/terms">Terms</NuxtLink><NuxtLink to="/cookies">Cookies</NuxtLink><NuxtLink to="/data-deletion">Data deletion</NuxtLink></nav></div>
+    <div class="ft-bot"><span>© 2026 Akadi. All rights reserved.</span></div>
   </footer>
 </div>
 </div>
@@ -673,10 +673,7 @@ details[open] p{animation:up .4s both}
 .ts-go{font-size:26px;line-height:1;color:var(--mut)}
 .ak[data-theme="dark"] .ts-t em{color:#7ddba3}
 @media(prefers-color-scheme:dark){.ak:not([data-theme="light"]) .ts-t em{color:#7ddba3}}
-/* footer legal links */
 .ft-bot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
-.ft-legal{display:flex;flex-wrap:wrap;gap:6px 18px}
-.ft-legal a{color:var(--ink)}.ft-legal a:hover{color:var(--rust)}
 .faq p a{color:var(--rust);text-decoration:underline}
 /* light/dark switch animation */
 @media(prefers-reduced-motion:no-preference){
